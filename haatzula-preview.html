@@ -78,7 +78,7 @@ input,button,output{font:inherit;color:inherit}
 .done dt{font-weight:400}.done dd{margin:0;overflow-wrap:anywhere}
 .done .nt{margin:4px 0 0;white-space:pre-line;overflow-wrap:anywhere}
 .done .go{margin:4px auto 10px}
-.done .tip{text-align:center;font-size:15px;margin:0 0 8px}
+.tip{text-align:center;font-size:15px;margin:0 0 8px}
 .done img{display:block;width:100%;border:1px solid #d9d0c4;margin:10px 0 20px}
 @media(max-width:959px){.shab.off .sub{display:none}}
 @media(min-width:600px){.two{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}}
@@ -117,12 +117,68 @@ input,button,output{font:inherit;color:inherit}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .f output:empty::before{content:"\200b"}
 .notes textarea{field-sizing:content;max-height:340px}
-.done .bar{position:sticky;bottom:0;background:#fff;border-top:3px dashed var(--ink);margin-top:18px;padding:10px 0 14px;z-index:2}
-.done .tip{margin:0 0 8px;text-wrap:balance;line-height:1.35}
+.bar{position:sticky;bottom:0;background:#fff;border-top:3px dashed var(--ink);margin-top:18px;padding:10px 0 14px;z-index:2}
+.tip{margin:0 0 8px;text-wrap:balance;line-height:1.35}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:0 auto}
-.done .pair .go{margin:0;width:auto;padding:9px 13px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16.5px;line-height:1.2;text-align:center;text-decoration:none;color:inherit;cursor:pointer;min-height:60px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%,9px 50%)}
+.pair .go{margin:0;width:auto;padding:9px 13px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16.5px;line-height:1.2;text-align:center;text-decoration:none;color:inherit;cursor:pointer;min-height:60px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%,9px 50%)}
 .pair svg{height:25px;width:25px;flex:none}
 #wa svg{color:#0a7a3c;height:29px;width:29px}
+
+/* הערות לפריטים */
+.nw{padding-right:32px;margin:-4px 0 6px}
+.nb{border:0;background:none;padding:5px 0;font-size:14px;font-weight:600;color:var(--deep);cursor:pointer;text-align:right;line-height:1.3;overflow-wrap:anywhere}
+.nb:not(.has){text-decoration:underline;text-underline-offset:3px}
+.nb.has,.cn{color:var(--brown);font-size:14px;line-height:1.3}
+.cn{display:block;font-weight:600;overflow-wrap:anywhere}
+.ni{width:100%;border:0;border-bottom:1.5px solid var(--deep);background:#fdf9e6;font-size:16px;font-weight:600;padding:5px 8px;border-radius:0}
+.done .sn{display:block;font-size:14px;color:var(--brown);line-height:1.35;padding-right:14px;overflow-wrap:anywhere}
+.adm .iw.plain{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.adm .iw.plain .nw{padding:0;margin:0;flex:none}
+/* ממשק ניהול */
+.adm .top{display:none}
+.abar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px dashed var(--ink);display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:19px}
+.abar img{width:84px;height:auto}
+.abar strong{flex:1}
+.aout{border:0;background:none;text-decoration:underline;text-underline-offset:4px;font-size:15px;padding:10px 4px;cursor:pointer}
+.bell{position:relative;border:0;background:none;width:48px;height:48px;display:grid;place-items:center;cursor:pointer;color:var(--brown);order:9}
+.bell svg{width:27px;height:27px}
+.bell b{position:absolute;top:1px;left:1px;min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font-size:13px;line-height:22px;padding:0 5px;text-align:center}
+@media(prefers-reduced-motion:no-preference){.bell.ring svg{animation:ring 1s ease 2}}
+@keyframes ring{0%,100%{transform:none}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-5deg)}}
+.login{text-align:center;max-width:420px;margin:30px auto}
+.login h2,.mtop h2{font-size:25px;margin:0 0 6px}
+.login form{margin-top:26px}
+.login label{display:block;margin-bottom:6px}
+.login input{width:190px;font-size:28px;letter-spacing:.2em;text-align:center;border:2px solid var(--brown);border-radius:0;padding:8px}
+.inbox{max-width:760px;margin:0 auto}
+.inbox ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.mrow{display:flex;gap:12px;align-items:flex-start;padding:14px 6px;border-bottom:1px solid #cfc4b5;color:inherit;text-decoration:none;font-weight:400;font-size:16px;line-height:1.4}
+.mrow b{font-size:18px;font-weight:600}
+.mrow.new{background:#fdf6da;font-weight:600}
+.mrow.new b{font-weight:700}
+.mrow:hover{background:#f8efd0}
+.mi svg{width:21px;height:21px;margin-top:4px;color:#8f8377}
+.new .mi svg{color:var(--deep)}
+.mm{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.mt{display:flex;flex-direction:column;font-size:14px;text-align:left;flex:none;max-width:84px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.tags i{font-style:normal;font-size:13px;font-weight:600;border:1.5px solid var(--brown);padding:1px 8px}
+.tags .n{background:var(--red);border-color:var(--red);color:#fff}.tags .w{border-color:var(--red);color:var(--red)}
+.mtop{text-align:center;margin:0 0 24px}
+.mtop a{display:inline-block;padding:8px;color:inherit;font-size:16px;text-underline-offset:4px;margin-bottom:6px}
+.mtop p{margin:0;font-weight:400;font-size:15px}
+.notes small{font-size:14px;font-weight:400}
+#mbar .it{justify-content:center;padding:2px 0 10px;font-size:17px;line-height:1.3;letter-spacing:0}
+#okw{justify-content:center;font-size:18px;letter-spacing:0;line-height:1.3;padding:8px 0}
+#mbar .it input,#okw input{width:22px;height:22px;margin:0;border-width:3px}
+#mbar .it input:checked::after,#okw input:checked::after{width:6px;height:12px}
+.tip.bad{color:var(--red);font-weight:700}
+.go[disabled]{cursor:default}
+dialog{border:3px solid var(--brown);border-radius:0;padding:22px 20px 10px;width:min(420px,92vw);text-align:center;color:var(--ink);font:600 18px 'Miriam Libre',Arial,sans-serif}
+dialog::backdrop{background:rgba(31,22,19,.55)}
+dialog h2{margin:0;font-size:24px}dialog p{margin:4px 0 16px}
+@media(min-width:960px){.nw{padding-right:calc(27*var(--u));margin:-2px 0 3px}.nb,.nb.has,.cn{font-size:max(12.5px,calc(14*var(--u)))}.nb{padding:2px 0}.ni{font-size:14px;padding:3px 6px}}
+.bar{margin-right:-4px;margin-left:-4px;padding-right:4px;padding-left:4px}
 </style>
 </head>
 <body>
@@ -131,12 +187,21 @@ input,button,output{font:inherit;color:inherit}
 <linearGradient id="gTitle"><stop offset="0" stop-color="#1d1310"/><stop offset=".3" stop-color="#4a2f25"/><stop offset=".6" stop-color="#6b4636"/><stop offset="1" stop-color="#2b1a14"/></linearGradient>
 <linearGradient id="gGold"><stop offset="0" stop-color="#e8cf7a"/><stop offset=".45" stop-color="#f7eeb8"/><stop offset="1" stop-color="#e6cd7d"/></linearGradient>
 </defs></svg>
+<div class="abar" id="abar" hidden><img id="alogo" alt="האצולה" width="313" height="150"><strong>ניהול הזמנות</strong><button type="button" id="aout" class="aout" hidden>יציאה</button><button type="button" id="abell" class="bell" hidden></button></div>
 <main class="page">
 <header class="top">
   <img class="logo" id="logo" alt="האצולה - מרכז אירועים וקייטרינג" width="313" height="150">
   <h1 class="ribbon" id="ribbon"></h1>
 </header>
 <noscript><p class="err">כדי למלא את ההזמנה יש להפעיל JavaScript בדפדפן.</p></noscript>
+<section id="login" class="login" hidden>
+  <h2>כניסה לניהול ההזמנות</h2>
+  <p>קוד כניסה חד-פעמי יישלח למייל ההנהלה.</p>
+  <button type="button" class="go" id="lsend">שליחת קוד</button>
+  <form id="lcodef" hidden><label for="lcode">הקוד שהתקבל:</label><input id="lcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" required><button type="submit" class="go">כניסה</button></form>
+  <p id="lerr" role="status"></p>
+</section>
+<section id="inbox" class="inbox" hidden><p id="isum" role="status"></p><ul id="ilist"></ul></section>
 <form id="form" novalidate autocomplete="off">
   <section id="step1" class="step1">
     <h2>פרטי המזמין</h2>
@@ -150,6 +215,7 @@ input,button,output{font:inherit;color:inherit}
     <button type="button" class="go" id="next">המשך לבחירת המנות</button>
   </section>
   <section id="step2" hidden>
+    <div class="mtop" id="mtop" hidden><a href="#admin">חזרה לכל ההזמנות</a><h2 id="mhead"></h2><p id="msub"></p></div>
     <p class="draft" id="draft" role="status" hidden></p>
     <div class="cols" id="cols"></div>
     <div class="swirl" id="swirl" aria-hidden="true"></div>
@@ -161,14 +227,18 @@ input,button,output{font:inherit;color:inherit}
       <div class="row"><label class="f"><span>מקום האירוע:</span><input name="place" maxlength="60"></label><label class="f"><span>רחוב:</span><input name="street" maxlength="60"></label><label class="f"><span>עיר:</span><input name="city" maxlength="40"></label></div>
       <div class="row"><label class="f s2"><span>מספר מנות:</span><input name="portions" inputmode="numeric" maxlength="5" required></label></div>
       <label class="f notes"><span>הערות:</span><textarea name="notes" rows="3" maxlength="600"></textarea></label>
+      <label class="f notes" id="mgrw" hidden><span>הערת מנהל ההזמנות:</span><textarea name="mgr" rows="3" maxlength="600"></textarea><small>הערות מנהל מופיעות גם אצל הלקוח, אם שולחים לו עדכון, וגם במטבח.</small></label>
     </div>
     <p class="note" id="sum" role="status" hidden></p>
+    <label class="it" id="okw" hidden><input type="checkbox" id="okay" autocomplete="off"><span>הבחירות שמעל המכסה אושרו</span></label>
     <p class="err" id="err" role="alert" hidden></p>
     <div class="acts"><button type="submit" class="go" id="send">שליחת ההזמנה</button><button type="button" class="back" id="clear">מחיקת הטיוטה והתחלה מחדש</button></div>
+    <div class="bar" id="mbar" hidden><p class="tip" id="mtip" role="status"></p><label class="it"><input type="checkbox" id="resend" autocomplete="off"><span>לשלוח ללקוח את ההזמנה המעודכנת</span></label><div class="pair"><button type="button" class="go" id="msave"></button><button type="button" class="go" id="mkit"></button></div></div>
   </section>
   <section id="done" class="done" hidden tabindex="-1"></section>
 </form>
 </main>
+<dialog id="kit" aria-labelledby="ktitle"><h2 id="ktitle">שליחה למטבח</h2><p>איך לשלוח את ההזמנה?</p><div class="pair"><button type="button" class="go" id="kimg"></button><button type="button" class="go" id="ktxt"></button></div><button type="button" class="back" id="kno">ביטול</button></dialog>
 <script>// כתובת שירות השליחה (Google Apps Script) של חשבון ההנהלה
 const ENDPOINT = '';
 </script><script>const LOGO='data:image/png;base64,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';
@@ -194,6 +264,9 @@ const $ = s => document.querySelector(s), form = $('#form'), F = n => form.eleme
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const svg = (k, fill, extra = '') => { const s = SHAPES[k]; return `<svg viewBox="0 0 ${s.w} ${s.h}" ${extra} aria-hidden="true"><path fill-rule="evenodd" fill="${fill}" d="${s.d}"/></svg>`; };
 const name = s => s.replace(/[*_]+$/, ''), OVER = 'מותנה באישור מנהל ההזמנות';
+// ממשק הניהול נמצא באותו דף, בכתובת שמסתיימת ב-#admin
+const ADM = location.hash.startsWith('#admin'); document.body.classList.toggle('adm', ADM);
+window.addEventListener('hashchange', () => { if (location.hash.startsWith('#admin') !== ADM) location.reload(); });
 const DAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 $('#logo').src = LOGO;
 // הסרט והכותרת, במידות של הדף המודפס
@@ -204,7 +277,7 @@ $('#ribbon').innerHTML = `<svg viewBox="268 28 664 132" role="img" aria-label="�
 <g transform="translate(325 84)"><path fill-rule="evenodd" fill="url(#gTitle)" d="${SHAPES.title.d}"/></g></svg>`;
 $('#swirl').innerHTML = svg('swirlR','#2b1c16') + '<i></i>' + svg('swirlL','#2b1c16');
 
-const sel = {}, qty = {}; let shab = false, id = '', step = 'step1';
+const sel = {}, qty = {}, inote = {}, mnote = {}; let okay = false, shab = false, id = '', step = 'step1';
 const secs = {};
 const cols = [1,2,3,4].map(() => el('div','col')); $('#cols').append(...cols);
 const heading = (k, t) => { const h = el('legend','hd'); h.style.cssText = 'width:100%;padding:0'; h.innerHTML = svg('h_' + k,'url(#gBrown)'); h.append(Object.assign(el('span',null,t),{style:'position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden'})); return h; };
@@ -226,8 +299,17 @@ for (const s of MENU) {
     let q = null;
     if (raw.endsWith('_')) { q = el('input','qty'); q.inputMode = 'numeric'; q.maxLength = 5; q.setAttribute('aria-label','כמות ' + n); li.append(q);
       q.oninput = () => { q.value = q.value.replace(/\D/g,''); qty[n] = q.value; if (q.value && !cb.checked) { cb.checked = true; pick(s.id,n,true); } save(); }; }
-    cb.onchange = () => { pick(s.id, n, cb.checked); if (!cb.checked && q) { q.value = ''; delete qty[n]; } save(); };
-    rows[n] = {cb, ov, q}; f.append(li);
+    cb.onchange = () => { if (!cb.checked && !ADM) delete inote[s.id + '|' + n]; pick(s.id, n, cb.checked); if (!cb.checked && q) { q.value = ''; delete qty[n]; } save(); };
+    // הערה על הפריט: כפתור קטן שנפתח לשדה. אצל המנהל אפשר להעיר גם על פריט שלא נבחר
+    const w = el('div','iw'), nw = el('div','nw'), cn = el('small','cn'), nb = el('button','nb'), ni = el('input','ni'), own = ADM ? mnote : inote, k = s.id + '|' + n;
+    nb.type = 'button'; nb.setAttribute('aria-label','הערה על ' + n); ni.maxLength = 120; ni.hidden = true; ni.autocomplete = 'off'; ni.placeholder = 'הערה על ' + n; ni.setAttribute('aria-label','הערה על ' + n);
+    const paint = () => { const t = own[k], c = ADM && inote[k]; nw.hidden = !(cb.checked || ADM); w.classList.toggle('plain', !cb.checked && !t && !c && ni.hidden); cn.hidden = !c; cn.textContent = c ? 'הערת לקוח: ' + c : ''; nb.hidden = !ni.hidden; nb.classList.toggle('has', !!t); nb.textContent = t ? `${ADM ? 'הערת מנהל' : 'הערה'}: ${t}` : '+ הערה'; nb.setAttribute('aria-label', t ? `עריכת ההערה על ${n}: ${t}` : 'הוספת הערה על ' + n); };
+    const shut = () => { if (ni.hidden) return; ni.hidden = true; paint(); };
+    nb.onclick = () => { ni.value = own[k] || ''; ni.hidden = false; paint(); ni.focus(); };
+    ni.oninput = () => { const t = ni.value.replace(/\s+/g,' ').trim(); if (t) own[k] = t; else delete own[k]; };
+    ni.onblur = shut; ni.onkeydown = e => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); shut(); nb.focus(); } };
+    nw.append(cn, nb, ni); w.append(li, nw);
+    rows[n] = {cb, ov, q, paint, k}; f.append(w);
   }
   secs[s.id] = {s, c, rows, f}; cols[s.c - 1].append(f);
 }
@@ -236,10 +318,10 @@ sh.insertAdjacentHTML('beforeend','<div class="box"><p>*תוספת תשלום</p
 function pick(k, n, on) { sel[k] = sel[k].filter(x => x !== n); if (on) sel[k].push(n); draw(k); }
 function draw(k) {
   const {s, c, rows} = secs[k], a = sel[k];
-  for (const n in rows) rows[n].ov.hidden = !(s.q && a.indexOf(n) >= s.q);
-  if (s.q) { const x = a.length - s.q; c.textContent = `נבחרו ${a.length} מתוך ${s.q}` + (x > 0 ? ` · ${x === 1 ? 'בחירה אחת' : x + ' בחירות'} מעל המכסה, ${OVER}` : ''); c.classList.toggle('over', x > 0); }
+  for (const n in rows) { rows[n].ov.hidden = okay || !(s.q && a.indexOf(n) >= s.q); rows[n].paint(); }
+  if (s.q) { const x = a.length - s.q; c.textContent = `נבחרו ${a.length} מתוך ${s.q}` + (x > 0 ? ` · ${x === 1 ? 'בחירה אחת' : x + ' בחירות'} מעל המכסה, ${okay ? 'אושר' : OVER}` : ''); c.classList.toggle('over', x > 0 && !okay); }
   const o = MENU.some(m => m.q && sel[m.id].length > m.q);
-  $('#sum').hidden = !o; $('#sum').textContent = `חלק מהבחירות מעל הכמות הכלולה בתפריט: ${OVER}.`;
+  $('#okw').hidden = !(ADM && o); $('#sum').hidden = !o || okay; $('#sum').textContent = `חלק מהבחירות מעל הכמות הכלולה בתפריט: ${OVER}.`;
 }
 function setShab(on) { shab = on; $('#shab').checked = on; sh.classList.toggle('off', !on); for (const k in secs) if (secs[k].s.sh) secs[k].f.disabled = !on; }
 $('#shab').autocomplete = 'off';
@@ -248,7 +330,7 @@ F('type').addEventListener('change', () => { if (/שבת\s*חתן/.test(F('type'
 // תאריך
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const today = () => new Date(new Date().setHours(0,0,0,0));
-F('date').min = iso(today());
+if (!ADM) F('date').min = iso(today());
 const dateOf = () => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(F('date').value); return m ? new Date(+m[1], m[2]-1, +m[3]) : null; };
 function onDate() { const d = dateOf(); $('#oDay').textContent = d ? DAYS[d.getDay()] : ''; const n = d ? Math.round((d - today())/864e5) : 99; $('#soon').hidden = !(n >= 0 && n < 7); }
 F('date').addEventListener('input', onDate);
@@ -258,13 +340,13 @@ const TXT = ['first','last','phone','email','mobile','type','date','time','place
 const V = n => F(n).value.trim();
 // טיוטה: נשמרת במכשיר אחרי כל בחירה, ונמחקת אחרי שליחה או אחרי 30 יום
 const KEY = 'haatzula-draft', DONE = 'haatzula-done';
-const store = () => { try { localStorage.setItem(KEY, JSON.stringify({at:Date.now(), id, step, v:Object.fromEntries(TXT.map(n => [n,F(n).value])), sel, qty, shab})); return true; } catch { return false; } };
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify({at:Date.now(), id, step, v:Object.fromEntries(TXT.map(n => [n,F(n).value])), sel, qty, inote, shab})); return true; } catch { return false; } };
 const drop = () => { try { localStorage.removeItem(KEY); } catch {} };
-const save = () => { if (step === 'done') return; id = ''; store(); };
+const save = () => { if (ADM) return touch(); if (step === 'done') return; id = ''; store(); };
 form.addEventListener('input', save);
 let draft = null;
-try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && Date.now() - o.at < 30*864e5) draft = o; else if (o) drop(); } catch {}
-if (draft) { const o = draft; TXT.forEach(n => F(n).value = o.v[n] || ''); setShab(!!o.shab);
+if (!ADM) try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && Date.now() - o.at < 30*864e5) draft = o; else if (o) drop(); } catch {}
+if (draft) { const o = draft; TXT.forEach(n => F(n).value = o.v[n] || ''); setShab(!!o.shab); Object.assign(inote, o.inote);
   for (const k in secs) for (const n of o.sel[k] || []) { const r = secs[k].rows[n]; if (r) { r.cb.checked = true; sel[k].push(n); if (r.q && o.qty[n]) r.q.value = qty[n] = o.qty[n]; } }
   id = o.id || ''; onDate(); }
 Object.keys(secs).forEach(draw); if (!shab) setShab(false);
@@ -273,7 +355,7 @@ Object.keys(secs).forEach(draw); if (!shab) setShab(false);
 const tel = v => /^\+?\d{9,13}$/.test(v.replace(/[\s\-()]/g,''));
 const R = { first: v => v ? '' : 'יש למלא שם', last: v => v ? '' : 'יש למלא שם משפחה', phone: v => tel(v) ? '' : 'מספר הטלפון לא תקין',
   email: v => /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[A-Za-z]{2,}$/.test(v) ? '' : 'כתובת המייל לא תקינה', mobile: v => !v || tel(v) ? '' : 'מספר הנייד לא תקין',
-  type: v => v ? '' : 'יש למלא סוג אירוע', date: () => { const d = dateOf(); return !d ? 'יש לבחור תאריך' : d < today() ? 'התאריך כבר עבר' : ''; }, portions: v => +v > 0 ? '' : 'יש למלא מספר מנות' };
+  type: v => v ? '' : 'יש למלא סוג אירוע', date: () => { const d = dateOf(); return !d ? 'יש לבחור תאריך' : !ADM && d < today() ? 'התאריך כבר עבר' : ''; }, portions: v => +v > 0 ? '' : 'יש למלא מספר מנות' };
 function mark(n) { const i = F(n), m = R[n](V(n)); let e = i.parentNode.querySelector('.m'); if (m) { if (!e) { e = el('span','m'); e.id = 'm_' + n; i.parentNode.append(e); } e.textContent = m; i.setAttribute('aria-invalid','true'); i.setAttribute('aria-describedby',e.id); } else { e && e.remove(); i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); } return !m; }
 const check = a => { const bad = a.filter(n => !mark(n)); if (bad[0]) F(bad[0]).focus(); return !bad.length; };
 Object.keys(R).forEach(n => F(n).addEventListener('change', () => F(n).hasAttribute('aria-invalid') && mark(n)));
@@ -283,18 +365,18 @@ const lab = n => F(n).closest('label');
 function place() { const on = step === 'step2';
   if (on) { $('#whoName').append(lab('first'), lab('last')); $('#whoTel').prepend(lab('phone')); $('#whoTel').append(lab('email')); }
   lab('first').firstElementChild.textContent = on ? 'שם המזמין:' : 'שם:'; lab('phone').firstElementChild.textContent = on ? 'טל:' : 'טלפון:'; }
-function show(k, keep) { step = k; ['step1','step2','done'].forEach(x => $('#'+x).hidden = x !== k); place(); if (!keep) window.scrollTo({top:0,behavior:'instant'}); }
+function show(k, keep) { step = k; ['login','inbox','step1','step2','done'].forEach(x => $('#'+x).hidden = x !== k); place(); if (!keep) window.scrollTo({top:0,behavior:'instant'}); }
 const note = t => { $('#draft').textContent = t; $('#draft').hidden = !t; };
 const next = () => { if (!check(['first','last','phone','email'])) return; show('step2'); note(store() ? 'כל בחירה נשמרת אוטומטית במכשיר הזה.' : ''); };
 $('#next').onclick = next;
 $('#clear').onclick = () => { if (!confirm('למחוק את כל מה שמולא ולהתחיל מחדש?')) return; step = 'done'; drop(); form.reset(); location.reload(); };
-let last = null; try { last = JSON.parse(sessionStorage.getItem(DONE) || 'null'); } catch {}
+let last = null; if (!ADM) try { last = JSON.parse(sessionStorage.getItem(DONE) || 'null'); } catch {}
 if (last) setTimeout(() => render(last)); // חזרה מוואטסאפ אחרי שהדפדפן טען את הדף מחדש
 else if (draft && draft.step === 'step2') { show('step2', true); note('הטיוטה שוחזרה. אפשר להמשיך מהמקום שבו עצרת.'); }
 const fail = t => { $('#err').textContent = t; $('#err').hidden = !t; };
 
 form.onsubmit = async ev => {
-  ev.preventDefault(); if (!$('#step1').hidden) return next();
+  ev.preventDefault(); if (ADM) return; if (!$('#step1').hidden) return next();
   fail('');
   if (!check(['type','date','portions','first','last','phone','mobile','email'])) return;
   const items = {}; for (const m of MENU) if ((!m.sh || shab) && sel[m.id].length) items[m.id] = sel[m.id];
@@ -302,7 +384,7 @@ form.onsubmit = async ev => {
   if (!ENDPOINT) return fail('זו תצוגה מקדימה. השליחה תופעל אחרי החיבור לחשבון ההנהלה.');
   id = id || Date.now().toString(36) + Math.random().toString(36).slice(2,10);
   store();
-  const data = {id, website:F('website').value, shab, items, qty}; TXT.forEach(n => data[n] = V(n));
+  const data = {id, website:F('website').value, shab, items, qty, inote}; TXT.forEach(n => data[n] = V(n));
   const b = $('#send'), ab = new AbortController(), t = setTimeout(() => ab.abort(), 45000); b.disabled = true; b.textContent = 'ההזמנה נשלחת...';
   try {
     const r = await (await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(data),signal:ab.signal})).json();
@@ -312,19 +394,28 @@ form.onsubmit = async ev => {
   finally { clearTimeout(t); b.disabled = false; b.textContent = 'שליחת ההזמנה'; }
 };
 // אייקונים: Font Awesome Free (CC BY 4.0)
-const ICON = { share: `<svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M384 192c53 0 96-43 96-96s-43-96-96-96-96 43-96 96c0 5.4 .5 10.8 1.3 16L159.6 184.1c-16.9-15-39.2-24.1-63.6-24.1-53 0-96 43-96 96s43 96 96 96c24.4 0 46.6-9.1 63.6-24.1L289.3 400c-.9 5.2-1.3 10.5-1.3 16 0 53 43 96 96 96s96-43 96-96-43-96-96-96c-24.4 0-46.6 9.1-63.6 24.1L190.7 272c.9-5.2 1.3-10.5 1.3-16s-.5-10.8-1.3-16l129.7-72.1c16.9 15 39.2 24.1 63.6 24.1z"/></svg>`, wa: `<svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"/></svg>` };
+const ICON = { bell: `<svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M224 0c-17.7 0-32 14.3-32 32l0 3.2C119 50 64 114.6 64 192l0 21.7c0 48.1-16.4 94.8-46.4 132.4L7.8 358.3C2.7 364.6 0 372.4 0 380.5 0 400.1 15.9 416 35.5 416l376.9 0c19.6 0 35.5-15.9 35.5-35.5 0-8.1-2.7-15.9-7.8-22.2l-9.8-12.2C400.4 308.5 384 261.8 384 213.7l0-21.7c0-77.4-55-142-128-156.8l0-3.2c0-17.7-14.3-32-32-32zM162 464c7.1 27.6 32.2 48 62 48s54.9-20.4 62-48l-124 0z"/></svg>`, mail: `<svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg>`, open: `<svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M512 416c0 35.3-28.5 64-63.9 64L64 480c-35.4 0-64-28.7-64-64L0 164c.1-15.5 7.8-30 20.5-38.8L206-2.7c30.1-20.7 69.8-20.7 99.9 0L491.5 125.2c12.8 8.8 20.4 23.3 20.5 38.8l0 252zM64 432l384.1 0c8.8 0 15.9-7.1 15.9-16l0-191.7-154.8 117.4c-31.4 23.9-74.9 23.9-106.4 0L48 224.3 48 416c0 8.9 7.2 16 16 16zM463.6 164.4L278.7 36.8c-13.7-9.4-31.7-9.4-45.4 0L48.4 164.4 231.8 303.5c14.3 10.8 34.1 10.8 48.4 0L463.6 164.4z"/></svg>`, disk: `<svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-242.7c0-17-6.7-33.3-18.7-45.3L352 50.7C340 38.7 323.7 32 306.7 32L64 32zm32 96c0-17.7 14.3-32 32-32l160 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-160 0c-17.7 0-32-14.3-32-32l0-64zM224 288a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></svg>`, food: `<svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M63.9 14.4C63.1 6.2 56.2 0 48 0s-15.1 6.2-16 14.3L17.9 149.7c-1.3 6-1.9 12.1-1.9 18.2 0 45.9 35.1 83.6 80 87.7L96 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-224.4c44.9-4.1 80-41.8 80-87.7 0-6.1-.6-12.2-1.9-18.2L223.9 14.3C223.1 6.2 216.2 0 208 0s-15.1 6.2-15.9 14.4L178.5 149.9c-.6 5.7-5.4 10.1-11.1 10.1-5.8 0-10.6-4.4-11.2-10.2L143.9 14.6C143.2 6.3 136.3 0 128 0s-15.2 6.3-15.9 14.6L99.8 149.8c-.5 5.8-5.4 10.2-11.2 10.2-5.8 0-10.6-4.4-11.1-10.1L63.9 14.4zM448 0C432 0 320 32 320 176l0 112c0 35.3 28.7 64 64 64l32 0 0 128c0 17.7 14.3 32 32 32s32-14.3 32-32l0-448c0-17.7-14.3-32-32-32z"/></svg>`, img: `<svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M64 80c-8.8 0-16 7.2-16 16l0 320c0 8.8 7.2 16 16 16l320 0c8.8 0 16-7.2 16-16l0-320c0-8.8-7.2-16-16-16L64 80zM0 96C0 60.7 28.7 32 64 32l320 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zm128 32a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm136 72c8.5 0 16.4 4.5 20.7 11.8l80 136c4.4 7.4 4.4 16.6 .1 24.1S352.6 384 344 384l-240 0c-8.9 0-17.2-5-21.3-12.9s-3.5-17.5 1.6-24.8l56-80c4.5-6.4 11.8-10.2 19.7-10.2s15.2 3.8 19.7 10.2l17.2 24.6 46.5-79c4.3-7.3 12.2-11.8 20.7-11.8z"/></svg>`, txt: `<svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M448 64c0 17.7-14.3 32-32 32L192 96c-17.7 0-32-14.3-32-32s14.3-32 32-32l224 0c17.7 0 32 14.3 32 32zm0 256c0 17.7-14.3 32-32 32l-224 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l224 0c17.7 0 32 14.3 32 32zM0 192c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 224c-17.7 0-32-14.3-32-32zM448 448c0 17.7-14.3 32-32 32L32 480c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg>`,
+  share: `<svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M384 192c53 0 96-43 96-96s-43-96-96-96-96 43-96 96c0 5.4 .5 10.8 1.3 16L159.6 184.1c-16.9-15-39.2-24.1-63.6-24.1-53 0-96 43-96 96s43 96 96 96c24.4 0 46.6-9.1 63.6-24.1L289.3 400c-.9 5.2-1.3 10.5-1.3 16 0 53 43 96 96 96s96-43 96-96-43-96-96-96c-24.4 0-46.6 9.1-63.6 24.1L190.7 272c.9-5.2 1.3-10.5 1.3-16s-.5-10.8-1.3-16l129.7-72.1c16.9 15 39.2 24.1 63.6 24.1z"/></svg>`, wa: `<svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"/></svg>` };
 const keep = o => { try { sessionStorage.setItem(DONE, JSON.stringify(o)); } catch {} };
+// ההזמנה כפי שהיא מוצגת בסיכום, בתמונה ובטקסט
+function sheetOf(num) {
+  const secs = MENU.filter(m => !m.sh || shab).map(m => ({ id: m.id, q: m.q, t: (m.sh ? 'שבת חתן - ' : '') + m.t,
+    i: sel[m.id].map((n,i) => ({ n: n + (qty[n] ? ` - ${qty[n]}` : ''), ov: !okay && !!m.q && i >= m.q, pay: m.i.some(x => name(x) === n && x.includes('*')), c: inote[m.id + '|' + n], m: mnote[m.id + '|' + n] })),
+    x: m.i.map(name).filter(n => !sel[m.id].includes(n) && mnote[m.id + '|' + n]).map(n => ({ n: n + ' (לא נבחר)', off: true, m: mnote[m.id + '|' + n] })) })).filter(m => m.i.length || m.x.length);
+  return { num, secs, info: [['שם המזמין', V('first') + ' ' + V('last')], ['טלפון', V('phone')], ['נייד', V('mobile')], ['מייל', V('email')], ['סוג אירוע', V('type')], ['תאריך האירוע', V('date').split('-').reverse().join('/')], ['יום', $('#oDay').textContent], ['שעה', V('time')], ['מקום האירוע', V('place')], ['רחוב', V('street')], ['עיר', V('city')], ['מספר מנות', V('portions')]].filter(x => x[1]), notes: V('notes'), mgr: ADM ? V('mgr') : '' };
+}
+const subs = x => [x.c && 'הערה: ' + x.c, x.m && 'הערת מנהל: ' + x.m].filter(Boolean);
 function done(r, items) {
-  const o = { num: r.num, secs: MENU.filter(m => items[m.id]).map(m => ({ id: m.id, q: m.q, t: (m.sh ? 'שבת חתן - ' : '') + m.t, i: items[m.id].map((n,i) => ({ n: n + (qty[n] ? ` - ${qty[n]}` : ''), ov: !!m.q && i >= m.q, pay: m.i.some(x => name(x) === n && x.includes('*')) })) })),
-    info: [['שם המזמין', V('first') + ' ' + V('last')], ['טלפון', V('phone')], ['נייד', V('mobile')], ['מייל', V('email')], ['סוג אירוע', V('type')], ['תאריך האירוע', V('date').split('-').reverse().join('/')], ['יום', $('#oDay').textContent], ['שעה', V('time')], ['מקום האירוע', V('place')], ['רחוב', V('street')], ['עיר', V('city')], ['מספר מנות', V('portions')]].filter(x => x[1]), notes: V('notes'),
-    msg: r.mailed ? `סיכום נשלח אל ${V('email')}.` : 'ההזמנה נשמרה, אך סיכום במייל לא נשלח אליך. כדאי לשמור את הדף הזה.', lost: !!V('notes') && !r.notes };
+  const o = sheetOf(r.num);
+  o.msg = r.mailed ? `סיכום נשלח אל ${V('email')}.` : 'ההזמנה נשמרה, אך סיכום במייל לא נשלח אליך. כדאי לשמור את הדף הזה.';
+  o.lost = (!!o.notes && !r.notes) || (o.secs.some(m => m.i.some(x => x.c)) && !(r.v >= 3));
   keep(o); render(o);
 }
 function render(o) {
   const d = $('#done'); d.textContent = '';
   d.append(el('h2',null,'ההזמנה התקבלה'), el('p','c',`מספר הזמנה ${o.num}. ${o.msg}`));
-  if (o.lost) d.append(el('p','err','ההערות לא צורפו להזמנה. נא למסור אותן למנהל ההזמנות.'));
-  for (const m of o.secs) { d.append(el('h3',null,m.t)); const u = el('ul'); m.i.forEach(x => { const l = el('li',null,x.n + (x.pay ? ' (בתוספת תשלום)' : '')); if (x.ov) l.append(' ', el('b','ov',`(${OVER})`)); u.append(l); }); d.append(u); }
+  if (o.lost) d.append(el('p','err','חלק מההערות לא צורפו להזמנה. נא למסור אותן למנהל ההזמנות.'));
+  for (const m of o.secs) { d.append(el('h3',null,m.t)); const u = el('ul'); m.i.forEach(x => { const l = el('li',null,x.n + (x.pay ? ' (בתוספת תשלום)' : '')); if (x.ov) l.append(' ', el('b','ov',`(${OVER})`)); subs(x).forEach(t => l.append(el('small','sn',t))); u.append(l); }); d.append(u); }
   d.append(el('h3',null,'פרטי האירוע')); const dl = el('dl'); o.info.forEach(([k,v]) => { const x = el('dd'); x.append(el('bdi',null,v)); dl.append(el('dt',null,k + ':'), x); }); d.append(dl);
   if (o.notes) d.append(el('h3',null,'הערות'), el('p','nt',o.notes));
   const pic = el('div'), again = el('button','back','הזמנה חדשה'); again.type = 'button'; again.onclick = () => { try { sessionStorage.removeItem(DONE); } catch {} form.reset(); location.reload(); };
@@ -347,20 +438,22 @@ function render(o) {
 const WA = '972534503778';
 const EMO = { salads:'🥗', first:'🐟', sides:'🍚', special:'🥟', main:'🍗', bread:'🍞', dessert:'🍰', manage:'🤵', erev:'🕯️', morning:'🥐', hamin:'🍲', third:'🥙' };
 function waText(o, lvl) {
-  const g = Object.fromEntries(o.info), hr = '━━━━━━━━━━━━━━', L = ['✨ *האצולה* ✨', '_מרכז אירועים וקייטרינג_', hr, `📋 *הזמנה מספר ${o.num}*`];
+  const g = Object.fromEntries(o.info), hr = '━━━━━━━━━━━━━━', L = ['✨ *האצולה* ✨', '_מרכז אירועים וקייטרינג_', hr, o.kit ? `🍳 *למטבח - הזמנה מספר ${o.num}*` : `📋 *הזמנה מספר ${o.num}*`];
   const add = (e, k, bold) => { if (g[k]) L.push(`${e} ${k}: ${bold ? `*${g[k]}*` : g[k]}`); };
   if (o.secs.some(m => m.i.some(x => x.ov))) L.push('⚠️ _יש בחירות מעל המכסה, מותנה באישור מנהל ההזמנות_');
+  const say = x => subs(x).map(t => `\n   ↳ _${t}_`).join('');
   L.push(''); add('👤','שם המזמין',1); add('📞','טלפון'); add('📱','נייד'); add('✉️','מייל');
   L.push(''); add('🎉','סוג אירוע',1); L.push(`📅 תאריך: *יום ${g['יום']}, ${g['תאריך האירוע']}*`); add('🕒','שעה',1);
   const at = [g['מקום האירוע'], g['רחוב'], g['עיר']].filter(Boolean).join(', '); if (at) L.push(`📍 מקום: ${at}`); add('🍽️','מספר מנות',1); L.push(hr);
   for (const m of o.secs) {
     const h = `${EMO[m.id] || '🍴'} *${m.t}*${m.q ? ` (${m.i.length} מתוך ${m.q})` : ''}`;
     if (lvl === 2) { L.push(`${h}${m.q ? '' : ` (${m.i.length})`}`); continue; }
-    if (lvl === 1) { L.push(h, m.i.map(x => x.n + (x.ov ? ' ⚠️' : '')).join(', '), ''); continue; }
-    L.push(h, ...m.i.map(x => `- ${x.n}${x.pay ? ' _(בתוספת תשלום)_' : ''}${x.ov ? ' ⚠️ _מותנה באישור_' : ''}`), '');
+    if (lvl === 1) { L.push(h, [...m.i, ...m.x].map(x => x.n + (x.ov ? ' ⚠️' : '') + subs(x).map(t => ` (${t})`).join('')).join(', '), ''); continue; }
+    L.push(h, ...m.i.map(x => `- ${x.n}${x.pay ? ' _(בתוספת תשלום)_' : ''}${x.ov ? ' ⚠️ _מותנה באישור_' : ''}${say(x)}`), ...m.x.map(x => `- ${x.n}${say(x)}`), '');
   }
   if (lvl === 2) L.push('', '_פירוט המנות המלא נשלח במייל_', '');
   if (o.notes) L.push('📝 *הערות*', ...o.notes.split('\n').filter(x => x.trim()).map(x => '> ' + x.trim()));
+  if (o.mgr) L.push('', '📌 *הערת מנהל ההזמנות*', ...o.mgr.split('\n').filter(x => x.trim()).map(x => '> ' + x.trim()));
   return L.join('\n').trim();
 }
 // קישור ארוך מדי עלול לא להיפתח, ולכן בהזמנה גדולה מאוד הפירוט מקוצר
@@ -375,10 +468,10 @@ async function picture(o) {
   const lines = (t, x, y, w, h, go) => { const a = wrap(t, w); if (go) a.forEach((l,i) => c.fillText(l, x, y + i*h)); return a.length * h; };
   const head = (t, r, w, y, go) => { if (go) { c.fillStyle = INK; c.fillRect(r-w, y, w, 3); c.fillRect(r-w, y+52, w, 3); font(700,30); c.textAlign = 'center'; c.fillText(t, r-w/2, y+38); c.textAlign = 'right'; } return 72; };
   const sec = (m, r, y, go) => { const s = y; y += head(m.t, r, CW, y, go);
-    for (const x of m.i) { if (go) { c.strokeStyle = INK; c.lineWidth = 3; c.fillStyle = '#efdf9c'; c.fillRect(r-24, y+3, 22, 22); c.strokeRect(r-24, y+3, 22, 22); c.beginPath(); c.moveTo(r-19,y+14); c.lineTo(r-14,y+20); c.lineTo(r-6,y+8); c.stroke(); }
-      font(600,27); c.fillStyle = INK; y += lines(x.n, r-38, y+24, CW-38, 36, go);
+    for (const x of [...m.i, ...m.x]) { if (go) { c.strokeStyle = INK; c.lineWidth = 3; c.fillStyle = x.off ? '#fff' : '#efdf9c'; c.fillRect(r-24, y+3, 22, 22); c.strokeRect(r-24, y+3, 22, 22); c.beginPath(); if (!x.off) { c.moveTo(r-19,y+14); c.lineTo(r-14,y+20); c.lineTo(r-6,y+8); c.stroke(); } }
+      font(600,27); c.fillStyle = x.off ? '#6b5a50' : INK; y += lines(x.n, r-38, y+24, CW-38, 36, go);
       font(600,20); if (x.pay) { c.fillStyle = '#8a6414'; y += lines('בתוספת תשלום', r-38, y+16, CW-38, 26, go); }
-      if (x.ov) { c.fillStyle = '#9c2b1c'; y += lines(OVER, r-38, y+16, CW-38, 26, go); } y += 6; }
+      if (x.ov) { c.fillStyle = '#9c2b1c'; y += lines(OVER, r-38, y+16, CW-38, 26, go); } c.fillStyle = '#4a3228'; font(600,22); for (const t of subs(x)) y += lines(t, r-38, y+18, CW-38, 28, go); y += 6; }
     return y - s + 26; };
   const draw = go => {
     c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'alphabetic';
@@ -386,17 +479,112 @@ async function picture(o) {
       c.save(); c.translate(W/2 - 608*1.15, 200); c.scale(1.15,1.15); const g = c.createLinearGradient(289,0,927,0); [[0,'#e8cf7a'],[.45,'#f7eeb8'],[1,'#e6cd7d']].forEach(x => g.addColorStop(...x));
       c.translate(0,-10); c.fillStyle = '#e6d18a'; c.save(); c.translate(385,0); c.fill(new Path2D(SHAPES.crown.d),'evenodd'); c.restore();
       c.fillStyle = g; c.fill(new Path2D('M289 54H927L918 90L927 126H289L298 90Z')); c.fillStyle = '#3a241c'; c.translate(325,56); c.fill(new Path2D(SHAPES.title.d),'evenodd'); c.restore();
-      c.fillStyle = INK; font(700,38); c.textAlign = 'center'; c.fillText(`הזמנה מספר ${o.num}`, W/2, 395); c.textAlign = 'right'; }
+      c.fillStyle = INK; font(700,38); c.textAlign = 'center'; c.fillText(o.kit ? `למטבח - הזמנה מספר ${o.num}` : `הזמנה מספר ${o.num}`, W/2, 395); c.textAlign = 'right'; }
     const top = 430, hs = o.secs.map(m => sec(m, 0, 0, false)), all = hs.reduce((a,b) => a+b, 0); let k = 0, a = 0;
     while (k < hs.length && (k === 0 || Math.max(a + hs[k], all - a - hs[k]) <= Math.max(a, all - a))) a += hs[k++];
     let y1 = top, y2 = top; o.secs.forEach((m,i) => { if (i < k) y1 += sec(m, W-P, y1, go); else y2 += sec(m, P+CW, y2, go); });
     let y = Math.max(y1,y2) + 6; y += head('פרטי האירוע', W-P, W-2*P, y, go);
     for (let i = 0; i < o.info.length; i += 2) { let h = 0; for (const j of [0,1]) { const x = o.info[i+j]; if (!x) continue; const r = j ? P+CW : W-P; c.fillStyle = INK; font(400,26); const w = c.measureText(x[0] + ': ').width; if (go) c.fillText(x[0] + ':', r, y+26);
         font(600,26); h = Math.max(h, lines(x[1], r-w-6, y+26, CW-w-6, 34, go)); } y += h + 10; }
-    if (o.notes) { y += 22; y += head('הערות', W-P, W-2*P, y, go); font(600,26); c.fillStyle = INK; y += lines(o.notes, W-P, y+26, W-2*P, 36, go); }
+    for (const [t,x] of [['הערות',o.notes],['הערת מנהל ההזמנות',o.mgr]]) if (x) { y += 22; y += head(t, W-P, W-2*P, y, go); font(600,26); c.fillStyle = INK; y += lines(x, W-P, y+26, W-2*P, 36, go); }
     return y + 50; };
   cv.width = W; cv.height = 10; const H = Math.ceil(draw(false)); cv.height = H; draw(true);
   return new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(Error('blob')), 'image/png'));
+}
+
+// ---------- ממשק הניהול ----------
+let cur = null, dirty = false, seq = 0;
+function touch() { seq++; dirty = true; paintBar(); }
+const TOK = 'haatzula-admin';
+let token = ''; try { token = localStorage.getItem(TOK) || ''; } catch {}
+const setTok = t => { token = t; try { t ? localStorage.setItem(TOK, t) : localStorage.removeItem(TOK); } catch {} };
+async function api(d) {
+  if (!ENDPOINT) return { ok: false, error: 'השרת עדיין לא מחובר.' };
+  const ab = new AbortController(), t = setTimeout(() => ab.abort(), 45000);
+  try { const r = await (await fetch(ENDPOINT, {method:'POST', body:JSON.stringify({token, ...d}), signal:ab.signal})).json();
+    if (!r.v) return { ok: false, error: 'הקוד ב-Google עוד לא עודכן לגרסה החדשה.' };
+    if (r.auth) { setTok(''); toLogin(); } return r;
+  } catch { return { ok: false, net: true, error: 'אין תשובה מהשרת. כדאי לבדוק את החיבור ולנסות שוב.' }; } finally { clearTimeout(t); }
+}
+const face2 = (e, i, t) => { e.innerHTML = ICON[i]; e.append(el('span',null,t)); };
+const say2 = (t, bad) => { $('#mtip').textContent = t; $('#mtip').classList.toggle('bad', !!bad); };
+function paintBar() { const on = dirty || $('#resend').checked; $('#msave').disabled = !on; face2($('#msave'), 'disk', $('#resend').checked ? 'שמירה ושליחה ללקוח' : 'שמירה'); if (dirty) say2('יש שינויים שלא נשמרו.'); }
+function toLogin() { $('#abell').hidden = $('#aout').hidden = true; $('#lcodef').hidden = true; $('#lerr').textContent = ''; show('login'); }
+let orders = null;
+function paintList() {
+  const n = orders.filter(o => !o.seen).length, b = $('#abell'); b.hidden = $('#aout').hidden = false;
+  b.innerHTML = ICON.bell; if (n) b.append(el('b',null,n > 99 ? '99+' : n)); b.classList.toggle('ring', n > 0);
+  b.setAttribute('aria-label', n ? `${n === 1 ? 'הזמנה אחת שלא נפתחה' : n + ' הזמנות שלא נפתחו'}` : 'אין הזמנות חדשות');
+  document.title = (n ? `(${n}) ` : '') + 'ניהול הזמנות | האצולה';
+  const u = $('#ilist'); u.textContent = '';
+  $('#isum').textContent = !orders.length ? 'עדיין אין הזמנות.' : n ? (n === 1 ? 'הזמנה אחת מחכה לפתיחה' : `${n} הזמנות מחכות לפתיחה`) : 'כל ההזמנות נפתחו';
+  for (const o of orders) { const li = el('li'), a = el('a','mrow' + (o.seen ? '' : ' new')); a.href = '#admin/' + o.num;
+    const i = el('span','mi'); i.innerHTML = o.seen ? ICON.open : ICON.mail; const m = el('span','mm'), t = el('span','mt');
+    m.append(el('b',null,o.name), el('span',null,`${o.type} · ${o.date} · ${o.portions} מנות`)); const g = el('span','tags');
+    if (!o.seen) g.append(el('i','n','חדשה')); if (o.over) g.append(el('i','w','מעל המכסה')); if (o.rev > 1) g.append(el('i',null,'שונתה')); if (o.sent) g.append(el('i',null,'עדכון נשלח ללקוח')); if (g.firstChild) m.append(g);
+    t.append(el('span',null,'הזמנה ' + o.num), el('span',null,o.at)); a.append(i, m, t); li.append(a); u.append(li); }
+}
+async function refresh(loud) {
+  if (!token) return; if (loud) $('#isum').textContent = 'טוען הזמנות...';
+  const r = await api({action:'list'}); if (!r.ok) { if (!r.auth && (loud || !orders)) $('#isum').textContent = r.error; return; }
+  orders = r.orders; paintList();
+}
+// פתיחת הזמנה בתוך טופס התפריט
+function load(o) {
+  cur = o; TXT.forEach(n => F(n).value = o.v[n] || ''); F('mgr').value = o.mgr || ''; okay = !!o.okay; $('#okay').checked = okay;
+  for (const x of [qty, inote, mnote]) for (const k in x) delete x[k]; Object.assign(qty, o.qty); Object.assign(inote, o.inote); Object.assign(mnote, o.mnote);
+  for (const k in secs) { sel[k] = (o.items[k] || []).filter(n => secs[k].rows[n]); for (const n in secs[k].rows) { const r = secs[k].rows[n]; r.cb.checked = sel[k].includes(n); if (r.q) r.q.value = qty[n] || ''; } draw(k); }
+  setShab(!!o.shab); onDate(); Object.keys(R).forEach(mark); fail('');
+  $('#mhead').textContent = `הזמנה ${o.num}`; $('#msub').textContent = `התקבלה ${o.at}` + (o.sent ? ` · עדכון נשלח ללקוח ${o.sent}` : '');
+  $('#resend').checked = false; dirty = false; say2(''); paintBar();
+}
+async function openOrder(num) {
+  $('#isum').textContent = `פותח את הזמנה ${num}...`; const r = await api({action:'get', num});
+  if (location.hash !== '#admin/' + num) return; if (!r.ok) { if (!r.auth) { if (orders) paintList(); show('inbox'); $('#isum').textContent = r.error; } return; }
+  load(r.order); show('step2'); const x = orders && orders.find(o => o.num === r.order.num); if (x) { x.seen = true; paintList(); } else refresh();
+}
+let busy = null;
+function saveOrder() { return busy = busy || (async () => {
+  fail(''); if (!check(['type','date','portions','first','last','phone','mobile','email'])) { say2('יש פרט שצריך לתקן.', true); return false; }
+  const items = {}; for (const m of MENU) if ((!m.sh || shab) && sel[m.id].length) items[m.id] = sel[m.id];
+  if (!Object.keys(items).length) { say2('לא נבחרו מנות.', true); return false; }
+  const at = seq, resend = $('#resend').checked, b = $('#msave'); b.disabled = $('#mkit').disabled = true; say2('שומר...');
+  const d = {action:'save', num:cur.num, rev:cur.rev, shab, items, qty, mnote, okay, mgr:V('mgr'), resend}; TXT.forEach(n => d[n] = V(n));
+  const r = await api(d); $('#mkit').disabled = false;
+  if (!r.ok) { paintBar(); say2(r.net ? 'לא התקבל אישור שהשינויים נשמרו. לפני שמירה נוספת כדאי לפתוח את ההזמנה מחדש ולבדוק.' : r.error, true); return false; }
+  cur = r.order; if (seq === at) dirty = false; $('#resend').checked = false; paintBar();
+  $('#msub').textContent = `התקבלה ${cur.at}` + (cur.sent ? ` · עדכון נשלח ללקוח ${cur.sent}` : '');
+  if (r.mailed === false) say2('השינויים נשמרו, אבל המייל ללקוח לא נשלח. אפשר לסמן ולנסות שוב.', true); else if (!dirty) say2(r.mailed ? `נשמר ונשלח ללקוח אל ${cur.v.email}.` : 'השינויים נשמרו.');
+  refresh(); return true;
+})().finally(() => busy = null); }
+// שליחה למטבח: קודם שאלה, תמונה או טקסט, ואז אפשרויות השיתוף של המכשיר
+async function kitchen() {
+  if (dirty && !await saveOrder()) return;
+  const o = sheetOf(cur.num); o.kit = true; o.info = o.info.filter(x => !['טלפון','נייד','מייל'].includes(x[0]));
+  const g = $('#kit'), pb = $('#kimg'), tb = $('#ktxt'); let file = null; pb.disabled = true; face2(pb,'img','מכין תמונה...'); face2(tb,'txt','טקסט'); g.showModal();
+  tb.onclick = async () => { const text = waText(o, 0); try { if (navigator.share) await navigator.share({text}); else { await navigator.clipboard.writeText(text); say2('הטקסט הועתק. אפשר להדביק אותו בכל הודעה.'); } g.close(); } catch (e) { if (e.name !== 'AbortError') { g.close(); say2('השיתוף לא הצליח במכשיר הזה. אפשר לנסות כתמונה.', true); } } };
+  pb.onclick = async () => { const down = () => { const a = el('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.append(a); a.click(); a.remove(); say2('התמונה נשמרה במכשיר, ואפשר לצרף אותה לכל הודעה.'); };
+    try { if (navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file]}); else down(); g.close(); } catch (e) { if (e.name !== 'AbortError') { down(); g.close(); } } };
+  try { file = new File([await picture(o)], `haatzula-kitchen-${o.num}.png`, {type:'image/png'}); pb.disabled = false; face2(pb,'img','תמונה'); } catch { face2(pb,'img','התמונה לא זמינה'); }
+}
+function route() {
+  if (!token) return toLogin(); const m = /^#admin\/(\d+)$/.exec(location.hash);
+  if (m) return openOrder(+m[1]); show('inbox'); if (orders) paintList(); refresh(!orders);
+}
+if (ADM) {
+  $('#abar').hidden = $('#mtop').hidden = $('#mgrw').hidden = $('#mbar').hidden = false; document.querySelector('.acts').hidden = true; $('#alogo').src = LOGO; document.title = 'ניהול הזמנות | האצולה';
+  face2($('#mkit'),'food','שליחה למטבח');
+  $('#okay').onchange = e => { okay = e.target.checked; Object.keys(secs).forEach(draw); touch(); };
+  $('#resend').onchange = paintBar; $('#msave').onclick = () => saveOrder(); $('#mkit').onclick = kitchen; $('#kno').onclick = () => $('#kit').close();
+  $('#abell').onclick = () => { if (step === 'inbox') refresh(true); else location.hash = '#admin'; };
+  $('#aout').onclick = async () => { if (dirty && !confirm('יש שינויים שלא נשמרו. לצאת בכל זאת?')) return; dirty = false; api({action:'logout'}); setTok(''); orders = null; history.replaceState(null,'','#admin'); toLogin(); };
+  $('#lsend').onclick = async e => { const b = e.target; b.disabled = true; $('#lerr').textContent = 'שולח קוד...'; const r = await api({action:'code'}); b.disabled = false; $('#lerr').textContent = r.ok ? 'הקוד נשלח למייל ההנהלה. הוא תקף ל-10 דקות.' : r.error; if (r.ok) { $('#lcodef').hidden = false; $('#lcode').value = ''; $('#lcode').focus(); b.textContent = 'שליחת קוד חדש'; } };
+  $('#lcodef').onsubmit = async e => { e.preventDefault(); $('#lerr').textContent = 'בודק...'; const r = await api({action:'login', code:$('#lcode').value}); if (!r.ok) return void ($('#lerr').textContent = r.error); setTok(r.token); route(); };
+  let at = location.hash;
+  window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#admin') || location.hash === at) return; if (dirty && step === 'step2' && !confirm('יש שינויים שלא נשמרו. לצאת בלי לשמור?')) return history.pushState(null,'',at); dirty = false; at = location.hash; route(); });
+  window.addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+  const poll = () => { if (!document.hidden && token && !busy) refresh(); }; setInterval(poll, 60000); document.addEventListener('visibilitychange', poll);
+  route();
 }
 })();
 </script>
