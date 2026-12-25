@@ -315,9 +315,9 @@ form.onsubmit = async ev => {
 const ICON = { share: `<svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M384 192c53 0 96-43 96-96s-43-96-96-96-96 43-96 96c0 5.4 .5 10.8 1.3 16L159.6 184.1c-16.9-15-39.2-24.1-63.6-24.1-53 0-96 43-96 96s43 96 96 96c24.4 0 46.6-9.1 63.6-24.1L289.3 400c-.9 5.2-1.3 10.5-1.3 16 0 53 43 96 96 96s96-43 96-96-43-96-96-96c-24.4 0-46.6 9.1-63.6 24.1L190.7 272c.9-5.2 1.3-10.5 1.3-16s-.5-10.8-1.3-16l129.7-72.1c16.9 15 39.2 24.1 63.6 24.1z"/></svg>`, wa: `<svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"/></svg>` };
 const keep = o => { try { sessionStorage.setItem(DONE, JSON.stringify(o)); } catch {} };
 function done(r, items) {
-  const o = { num: r.num, secs: MENU.filter(m => items[m.id]).map(m => ({ t: (m.sh ? 'שבת חתן - ' : '') + m.t, i: items[m.id].map((n,i) => ({ n: n + (qty[n] ? ` - ${qty[n]}` : ''), ov: !!m.q && i >= m.q, pay: m.i.some(x => name(x) === n && x.includes('*')) })) })),
+  const o = { num: r.num, secs: MENU.filter(m => items[m.id]).map(m => ({ id: m.id, q: m.q, t: (m.sh ? 'שבת חתן - ' : '') + m.t, i: items[m.id].map((n,i) => ({ n: n + (qty[n] ? ` - ${qty[n]}` : ''), ov: !!m.q && i >= m.q, pay: m.i.some(x => name(x) === n && x.includes('*')) })) })),
     info: [['שם המזמין', V('first') + ' ' + V('last')], ['טלפון', V('phone')], ['נייד', V('mobile')], ['מייל', V('email')], ['סוג אירוע', V('type')], ['תאריך האירוע', V('date').split('-').reverse().join('/')], ['יום', $('#oDay').textContent], ['שעה', V('time')], ['מקום האירוע', V('place')], ['רחוב', V('street')], ['עיר', V('city')], ['מספר מנות', V('portions')]].filter(x => x[1]), notes: V('notes'),
-    msg: r.mailed ? `סיכום נשלח אל ${V('email')}.` : 'ההזמנה נשמרה, אך סיכום במייל לא נשלח אליך. כדאי לשמור את הדף הזה.', lost: !!V('notes') && !r.notes, st: 1 };
+    msg: r.mailed ? `סיכום נשלח אל ${V('email')}.` : 'ההזמנה נשמרה, אך סיכום במייל לא נשלח אליך. כדאי לשמור את הדף הזה.', lost: !!V('notes') && !r.notes };
   keep(o); render(o);
 }
 function render(o) {
@@ -333,32 +333,38 @@ function render(o) {
   b.type = 'button'; b.id = 'share'; w.id = 'wa'; w.target = '_blank'; w.rel = 'noopener';
   const face = (e, i, t) => { e.innerHTML = ICON[i]; e.append(el('span',null,t)); };
   face(b,'share','שיתוף ההזמנה'); b.disabled = true;
-  const stage = n => { o.st = n; keep(o); if (n === 2) { w.removeAttribute('href'); w.setAttribute('role','button'); w.tabIndex = 0; face(w,'wa','צירוף התמונה למנהל'); tip.textContent = 'שלב 2 מתוך 2: ללחוץ על "צירוף התמונה", לבחור וואטסאפ ואז את מנהל האירוע.'; }
-    else { w.href = waLink(o); w.removeAttribute('role'); face(w,'wa','שליחה למנהל האירוע'); tip.textContent = 'למנהל האירוע נשלח קודם הטקסט, ואחריו התמונה.'; } };
-  two.append(b, w); bar.append(tip, two); d.append(pic, again, bar); stage(o.st === 2 ? 2 : 1);
+  w.href = waLink(o); face(w,'wa','שליחה למנהל האירוע'); tip.textContent = 'למנהל האירוע ייפתח וואטסאפ עם פרטי ההזמנה, ונשאר רק ללחוץ על שליחה.';
+  two.append(b, w); bar.append(tip, two); d.append(pic, again, bar);
   show('done'); d.focus({preventScroll:true});
   let file = null, can = false;
   const get = () => { const u = URL.createObjectURL(file), a = el('a'); a.href = u; a.download = file.name; document.body.append(a); a.click(); a.remove(); if (!pic.firstChild) { const i = el('img'); i.src = u; i.alt = `סיכום הזמנה ${o.num}`; pic.append(i); } };
   const send = async () => { if (!can) { get(); return 'saved'; } try { await navigator.share({files:[file], title:`הזמנה ${o.num} - האצולה`, text:`הזמנה מספר ${o.num} - האצולה`}); return 'ok'; } catch (e) { if (e.name === 'AbortError') return 'no'; get(); return 'saved'; } };
   b.onclick = async () => { if (await send() === 'saved') tip.textContent = 'התמונה נשמרה במכשיר, ואפשר לצרף אותה לכל הודעה.'; };
-  w.onclick = async e => {
-    if (o.st === 1) return void setTimeout(() => stage(file ? 2 : 1), 600);
-    e.preventDefault(); const r = await send(); if (r === 'no') return; stage(1);
-    tip.textContent = r === 'ok' ? 'אם הטקסט והתמונה הגיעו למנהל האירוע, סיימת.' : 'התמונה נשמרה במכשיר. נשאר לצרף אותה לשיחה עם מנהל האירוע.'; };
-  w.onkeydown = e => { if (o.st === 2 && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); w.click(); } };
   picture(o).then(blob => { file = new File([blob], `haatzula-order-${o.num}.png`, {type:'image/png'}); can = !!(navigator.canShare && navigator.canShare({files:[file]})); b.disabled = false; })
-    .catch(() => { b.remove(); stage(1); tip.textContent = 'לא הצלחנו להכין תמונה, אבל אפשר לשלוח את הטקסט.'; });
+    .catch(() => { b.remove(); });
 }
 // הודעת וואטסאפ למנהל האירוע עם פרטי ההזמנה
 const WA = '972534503778';
-function waLink(o) {
-  const top = `*הזמנה מספר ${o.num} - האצולה*\n\n` + o.info.map(([k,v]) => `${k}: ${v}`).join('\n'), nt = o.notes ? `\n\n*הערות:*\n${o.notes}` : '';
-  const full = o.secs.map(m => `*${m.t}:*\n` + m.i.map(x => '- ' + x.n + (x.pay ? ' (בתוספת תשלום)' : '') + (x.ov ? ` (${OVER})` : '')).join('\n')).join('\n\n');
-  const url = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-  // קישור ארוך מדי עלול לא להיפתח, ולכן בהזמנה גדולה מאוד הפירוט מקוצר
-  const tries = [full, o.secs.map(m => `*${m.t}:* ` + m.i.map(x => x.n + (x.ov ? ' (לאישור)' : '')).join(', ')).join('\n'), o.secs.map(m => `${m.t}: ${m.i.length}`).join('\n') + '\nפירוט המנות המלא נשלח במייל.'];
-  return tries.map(t => url(top + '\n\n' + t + nt)).find((u,i) => u.length < 8000 || i === 2);
+const EMO = { salads:'🥗', first:'🐟', sides:'🍚', special:'🥟', main:'🍗', bread:'🍞', dessert:'🍰', manage:'🤵', erev:'🕯️', morning:'🥐', hamin:'🍲', third:'🥙' };
+function waText(o, lvl) {
+  const g = Object.fromEntries(o.info), hr = '━━━━━━━━━━━━━━', L = ['✨ *האצולה* ✨', '_מרכז אירועים וקייטרינג_', hr, `📋 *הזמנה מספר ${o.num}*`];
+  const add = (e, k, bold) => { if (g[k]) L.push(`${e} ${k}: ${bold ? `*${g[k]}*` : g[k]}`); };
+  if (o.secs.some(m => m.i.some(x => x.ov))) L.push('⚠️ _יש בחירות מעל המכסה, מותנה באישור מנהל ההזמנות_');
+  L.push(''); add('👤','שם המזמין',1); add('📞','טלפון'); add('📱','נייד'); add('✉️','מייל');
+  L.push(''); add('🎉','סוג אירוע',1); L.push(`📅 תאריך: *יום ${g['יום']}, ${g['תאריך האירוע']}*`); add('🕒','שעה',1);
+  const at = [g['מקום האירוע'], g['רחוב'], g['עיר']].filter(Boolean).join(', '); if (at) L.push(`📍 מקום: ${at}`); add('🍽️','מספר מנות',1); L.push(hr);
+  for (const m of o.secs) {
+    const h = `${EMO[m.id] || '🍴'} *${m.t}*${m.q ? ` (${m.i.length} מתוך ${m.q})` : ''}`;
+    if (lvl === 2) { L.push(`${h}${m.q ? '' : ` (${m.i.length})`}`); continue; }
+    if (lvl === 1) { L.push(h, m.i.map(x => x.n + (x.ov ? ' ⚠️' : '')).join(', '), ''); continue; }
+    L.push(h, ...m.i.map(x => `- ${x.n}${x.pay ? ' _(בתוספת תשלום)_' : ''}${x.ov ? ' ⚠️ _מותנה באישור_' : ''}`), '');
+  }
+  if (lvl === 2) L.push('', '_פירוט המנות המלא נשלח במייל_', '');
+  if (o.notes) L.push('📝 *הערות*', ...o.notes.split('\n').filter(x => x.trim()).map(x => '> ' + x.trim()));
+  return L.join('\n').trim();
 }
+// קישור ארוך מדי עלול לא להיפתח, ולכן בהזמנה גדולה מאוד הפירוט מקוצר
+function waLink(o) { const u = [0,1,2].map(n => `https://api.whatsapp.com/send?phone=${WA}&text=${encodeURIComponent(waText(o, n))}`); return u.find(x => x.length < 8000) || u[2]; }
 // ציור סיכום ההזמנה כתמונה, בעיצוב התפריט
 async function picture(o) {
   await Promise.all(['400','600','700'].map(w => document.fonts.load(w + ' 30px "Miriam Libre"', 'אב12')));
