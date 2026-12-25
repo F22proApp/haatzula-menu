@@ -54,6 +54,9 @@ input,button,output{font:inherit;color:inherit}
 .f input[type=date],.f input[type=time]{-webkit-appearance:none;appearance:none;text-align:right}
 .f .m{flex-basis:100%;color:var(--red);font-size:14px;font-weight:700}
 .f input[aria-invalid=true]{border-bottom:2.5px solid var(--red)}
+.notes{align-items:flex-start;flex-direction:column;gap:8px}
+.notes textarea{width:100%;font:inherit;font-weight:600;font-size:18px;line-height:1.5;color:inherit;border:2px solid var(--brown);border-radius:0;background:#fff;padding:8px 10px;resize:vertical;min-height:92px}
+.draft{text-align:center;font-size:15px;color:var(--deep);margin:-8px 0 22px;line-height:1.4}
 .hp{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;border:0}
 .note,.err{border:2px solid var(--gold);background:#fdf9e6;padding:10px 12px;font-size:16px;line-height:1.4;margin:12px 0}
 .err{border-color:var(--red);background:#fdf1ef;color:var(--red)}
@@ -71,6 +74,12 @@ input,button,output{font:inherit;color:inherit}
 .done h3{font-size:19px;margin:16px 0 4px;border-bottom:2px solid var(--ink);padding-bottom:3px}
 .done ul{margin:0;padding:0;list-style:none}
 .done b.ov{color:var(--red)}
+.done dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px}
+.done dt{font-weight:400}.done dd{margin:0;overflow-wrap:anywhere}
+.done .nt{margin:4px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+.done .go{margin:4px auto 10px}
+.done .tip{text-align:center;font-size:15px;margin:0 0 8px}
+.done img{display:block;width:100%;border:1px solid #d9d0c4;margin:10px 0 20px}
 @media(max-width:959px){.shab.off .sub{display:none}}
 @media(min-width:600px){.two{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}}
 /* מחשב: אותן פרופורציות כמו הדף המודפס (1207 יחידות רוחב) */
@@ -106,6 +115,10 @@ input,button,output{font:inherit;color:inherit}
 .done{max-width:680px;margin:0 auto}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.f output:empty::before{content:"\200b"}
+.notes textarea{field-sizing:content;max-height:340px}
+.done .wa{width:fit-content;max-width:100%;margin-top:30px;padding:14px 30px;font-size:19px;line-height:1.3;text-align:center;text-decoration:none;color:inherit}
+.done .wa,.done .tip{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -120,10 +133,10 @@ input,button,output{font:inherit;color:inherit}
   <h1 class="ribbon" id="ribbon"></h1>
 </header>
 <noscript><p class="err">כדי למלא את ההזמנה יש להפעיל JavaScript בדפדפן.</p></noscript>
-<form id="form" novalidate>
+<form id="form" novalidate autocomplete="off">
   <section id="step1" class="step1">
     <h2>פרטי המזמין</h2>
-    <div class="fields two">
+    <div class="fields two" id="who">
       <label class="f"><span>שם:</span><input name="first" autocomplete="given-name" maxlength="40" required></label>
       <label class="f"><span>משפחה:</span><input name="last" autocomplete="family-name" maxlength="40" required></label>
       <label class="f"><span>טלפון:</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" dir="ltr" required></label>
@@ -133,18 +146,21 @@ input,button,output{font:inherit;color:inherit}
     <button type="button" class="go" id="next">המשך לבחירת המנות</button>
   </section>
   <section id="step2" hidden>
+    <p class="draft" id="draft" role="status" hidden></p>
     <div class="cols" id="cols"></div>
     <div class="swirl" id="swirl" aria-hidden="true"></div>
     <div class="fields foot">
-      <div class="row"><div class="f"><span>שם המזמין:</span><output id="oName"></output></div><div class="f"><span>טל:</span><output id="oPhone" dir="ltr"></output></div><label class="f"><span>נייד:</span><input name="mobile" type="tel" inputmode="tel" maxlength="16" dir="ltr"></label></div>
+      <div class="row" id="whoName"></div>
+      <div class="row" id="whoTel"><label class="f"><span>נייד:</span><input name="mobile" type="tel" inputmode="tel" maxlength="16" dir="ltr"></label></div>
       <div class="row"><label class="f"><span>סוג אירוע:</span><input name="type" maxlength="40" required></label><label class="f"><span>תאריך האירוע:</span><input name="date" type="date" required></label><div class="f s"><span>יום:</span><output id="oDay"></output></div><label class="f s"><span>שעה:</span><input name="time" type="time"></label></div>
       <p class="note" id="soon" role="status" hidden>האירוע בעוד פחות משבוע. לפי התפריט, שינויים מתקבלים עד שבוע לפני האירוע בלבד.</p>
       <div class="row"><label class="f"><span>מקום האירוע:</span><input name="place" maxlength="60"></label><label class="f"><span>רחוב:</span><input name="street" maxlength="60"></label><label class="f"><span>עיר:</span><input name="city" maxlength="40"></label></div>
       <div class="row"><label class="f s2"><span>מספר מנות:</span><input name="portions" inputmode="numeric" maxlength="5" required></label></div>
+      <label class="f notes"><span>הערות:</span><textarea name="notes" rows="3" maxlength="600"></textarea></label>
     </div>
     <p class="note" id="sum" role="status" hidden></p>
     <p class="err" id="err" role="alert" hidden></p>
-    <div class="acts"><button type="submit" class="go" id="send">שליחת ההזמנה</button><button type="button" class="back" id="back">תיקון פרטי המזמין</button></div>
+    <div class="acts"><button type="submit" class="go" id="send">שליחת ההזמנה</button><button type="button" class="back" id="clear">מחיקת הטיוטה והתחלה מחדש</button></div>
   </section>
   <section id="done" class="done" hidden tabindex="-1"></section>
 </form>
@@ -184,7 +200,7 @@ $('#ribbon').innerHTML = `<svg viewBox="268 28 664 132" role="img" aria-label="�
 <g transform="translate(325 84)"><path fill-rule="evenodd" fill="url(#gTitle)" d="${SHAPES.title.d}"/></g></svg>`;
 $('#swirl').innerHTML = svg('swirlR','#2b1c16') + '<i></i>' + svg('swirlL','#2b1c16');
 
-const sel = {}, qty = {}; let shab = false, id = '';
+const sel = {}, qty = {}; let shab = false, id = '', step = 'step1';
 const secs = {};
 const cols = [1,2,3,4].map(() => el('div','col')); $('#cols').append(...cols);
 const heading = (k, t) => { const h = el('legend','hd'); h.style.cssText = 'width:100%;padding:0'; h.innerHTML = svg('h_' + k,'url(#gBrown)'); h.append(Object.assign(el('span',null,t),{style:'position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden'})); return h; };
@@ -199,7 +215,7 @@ for (const s of MENU) {
   const rows = {};
   for (const raw of s.i) {
     const n = name(raw), li = el('div','li'), l = el('label','it'), cb = el('input'), tx = el('span');
-    cb.type = 'checkbox'; tx.append(n + (raw.includes('*') ? '*' : ''));
+    cb.type = 'checkbox'; cb.autocomplete = 'off'; tx.append(n + (raw.includes('*') ? '*' : ''));
     if (raw.includes('*')) tx.append(el('small',null,'בתוספת תשלום'));
     const ov = el('small','ov',OVER); ov.hidden = true; tx.append(ov);
     l.append(cb, tx); li.append(l);
@@ -222,6 +238,7 @@ function draw(k) {
   $('#sum').hidden = !o; $('#sum').textContent = `חלק מהבחירות מעל הכמות הכלולה בתפריט: ${OVER}.`;
 }
 function setShab(on) { shab = on; $('#shab').checked = on; sh.classList.toggle('off', !on); for (const k in secs) if (secs[k].s.sh) secs[k].f.disabled = !on; }
+$('#shab').autocomplete = 'off';
 $('#shab').onchange = e => { setShab(e.target.checked); if (shab && !F('type').value.trim()) F('type').value = 'שבת חתן'; else if (!shab && F('type').value.trim() === 'שבת חתן') F('type').value = ''; save(); };
 F('type').addEventListener('change', () => { if (/שבת\s*חתן/.test(F('type').value)) setShab(true); });
 // תאריך
@@ -233,12 +250,19 @@ function onDate() { const d = dateOf(); $('#oDay').textContent = d ? DAYS[d.getD
 F('date').addEventListener('input', onDate);
 F('portions').addEventListener('input', () => F('portions').value = F('portions').value.replace(/\D/g,''));
 
-const TXT = ['first','last','phone','email','mobile','type','date','time','place','street','city','portions'];
+const TXT = ['first','last','phone','email','mobile','type','date','time','place','street','city','portions','notes'];
 const V = n => F(n).value.trim();
-const save = () => { try { sessionStorage.order = JSON.stringify({v:Object.fromEntries(TXT.map(n => [n,F(n).value])), sel, qty, shab}); } catch {} };
+// טיוטה: נשמרת במכשיר אחרי כל בחירה, ונמחקת אחרי שליחה או אחרי 30 יום
+const KEY = 'haatzula-draft';
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify({at:Date.now(), id, step, v:Object.fromEntries(TXT.map(n => [n,F(n).value])), sel, qty, shab})); return true; } catch { return false; } };
+const drop = () => { try { localStorage.removeItem(KEY); } catch {} };
+const save = () => { if (step === 'done') return; id = ''; store(); };
 form.addEventListener('input', save);
-try { const o = JSON.parse(sessionStorage.order || 'null'); if (o) { TXT.forEach(n => F(n).value = o.v[n] || ''); setShab(!!o.shab);
-  for (const k in secs) for (const n of o.sel[k] || []) { const r = secs[k].rows[n]; if (r) { r.cb.checked = true; sel[k].push(n); if (r.q && o.qty[n]) r.q.value = qty[n] = o.qty[n]; } } onDate(); } } catch {}
+let draft = null;
+try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && Date.now() - o.at < 30*864e5) draft = o; else if (o) drop(); } catch {}
+if (draft) { const o = draft; TXT.forEach(n => F(n).value = o.v[n] || ''); setShab(!!o.shab);
+  for (const k in secs) for (const n of o.sel[k] || []) { const r = secs[k].rows[n]; if (r) { r.cb.checked = true; sel[k].push(n); if (r.q && o.qty[n]) r.q.value = qty[n] = o.qty[n]; } }
+  id = o.id || ''; onDate(); }
 Object.keys(secs).forEach(draw); if (!shab) setShab(false);
 
 // בדיקות
@@ -250,33 +274,100 @@ function mark(n) { const i = F(n), m = R[n](V(n)); let e = i.parentNode.querySel
 const check = a => { const bad = a.filter(n => !mark(n)); if (bad[0]) F(bad[0]).focus(); return !bad.length; };
 Object.keys(R).forEach(n => F(n).addEventListener('change', () => F(n).hasAttribute('aria-invalid') && mark(n)));
 
-function show(k) { ['step1','step2','done'].forEach(x => $('#'+x).hidden = x !== k); window.scrollTo({top:0,behavior:'instant'}); }
-const next = () => { if (!check(['first','last','phone','email'])) return; $('#oName').textContent = V('first') + ' ' + V('last'); $('#oPhone').textContent = V('phone'); show('step2'); };
-$('#next').onclick = next; $('#back').onclick = () => { show('step1'); F('first').focus(); };
+// פרטי המזמין עוברים לתחתית התפריט, ואפשר לשנות אותם שם בכל שלב
+const lab = n => F(n).closest('label');
+function place() { const on = step === 'step2';
+  if (on) { $('#whoName').append(lab('first'), lab('last')); $('#whoTel').prepend(lab('phone')); $('#whoTel').append(lab('email')); }
+  lab('first').firstElementChild.textContent = on ? 'שם המזמין:' : 'שם:'; lab('phone').firstElementChild.textContent = on ? 'טל:' : 'טלפון:'; }
+function show(k, keep) { step = k; ['step1','step2','done'].forEach(x => $('#'+x).hidden = x !== k); place(); if (!keep) window.scrollTo({top:0,behavior:'instant'}); }
+const note = t => { $('#draft').textContent = t; $('#draft').hidden = !t; };
+const next = () => { if (!check(['first','last','phone','email'])) return; show('step2'); note(store() ? 'כל בחירה נשמרת אוטומטית במכשיר הזה.' : ''); };
+$('#next').onclick = next;
+$('#clear').onclick = () => { if (!confirm('למחוק את כל מה שמולא ולהתחיל מחדש?')) return; step = 'done'; drop(); form.reset(); location.reload(); };
+if (draft && draft.step === 'step2') { show('step2', true); note('הטיוטה שוחזרה. אפשר להמשיך מהמקום שבו עצרת.'); }
 const fail = t => { $('#err').textContent = t; $('#err').hidden = !t; };
 
 form.onsubmit = async ev => {
   ev.preventDefault(); if (!$('#step1').hidden) return next();
   fail('');
-  if (!check(['mobile','type','date','portions'])) return;
+  if (!check(['type','date','portions','first','last','phone','mobile','email'])) return;
   const items = {}; for (const m of MENU) if ((!m.sh || shab) && sel[m.id].length) items[m.id] = sel[m.id];
   if (!Object.keys(items).length) return fail('עוד לא נבחרו מנות. יש לסמן לפחות פריט אחד בתפריט.');
   if (!ENDPOINT) return fail('זו תצוגה מקדימה. השליחה תופעל אחרי החיבור לחשבון ההנהלה.');
   id = id || Date.now().toString(36) + Math.random().toString(36).slice(2,10);
+  store();
   const data = {id, website:F('website').value, shab, items, qty}; TXT.forEach(n => data[n] = V(n));
   const b = $('#send'), ab = new AbortController(), t = setTimeout(() => ab.abort(), 45000); b.disabled = true; b.textContent = 'ההזמנה נשלחת...';
   try {
     const r = await (await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(data),signal:ab.signal})).json();
-    if (!r.ok) { id = ''; return fail(r.error || 'ההזמנה לא נשלחה. אפשר לנסות שוב.'); }
-    done(r, items); try { sessionStorage.removeItem('order'); } catch {}
+    if (!r.ok) { id = ''; store(); return fail(r.error || 'ההזמנה לא נשלחה. אפשר לנסות שוב.'); }
+    drop(); done(r, items);
   } catch { fail('לא התקבל אישור שההזמנה נשלחה. כדאי לבדוק את החיבור לאינטרנט וללחוץ שוב על שליחה; אותה הזמנה לא תירשם פעמיים.'); }
   finally { clearTimeout(t); b.disabled = false; b.textContent = 'שליחת ההזמנה'; }
 };
 function done(r, items) {
   const d = $('#done'); d.textContent = '';
-  d.append(el('h2',null,'ההזמנה התקבלה'), el('p','c',`מספר הזמנה ${r.num}. ` + (r.mailed ? `סיכום נשלח אל ${V('email')}.` : 'ההזמנה נשמרה, אך סיכום במייל לא נשלח אליך. כדאי לשמור את הדף הזה.')));
-  for (const m of MENU) if (items[m.id]) { d.append(el('h3',null,m.t)); const u = el('ul'); items[m.id].forEach((n,i) => { const l = el('li',null,n + (qty[n] ? ` - ${qty[n]}` : '')); if (m.q && i >= m.q) l.append(' ', el('b','ov',`(${OVER})`)); u.append(l); }); d.append(u); }
+  const o = { num: r.num, secs: MENU.filter(m => items[m.id]).map(m => ({ t: (m.sh ? 'שבת חתן - ' : '') + m.t, i: items[m.id].map((n,i) => ({ n: n + (qty[n] ? ` - ${qty[n]}` : ''), ov: !!m.q && i >= m.q, pay: m.i.some(x => name(x) === n && x.includes('*')) })) })),
+    info: [['שם המזמין', V('first') + ' ' + V('last')], ['טלפון', V('phone')], ['נייד', V('mobile')], ['מייל', V('email')], ['סוג אירוע', V('type')], ['תאריך האירוע', V('date').split('-').reverse().join('/')], ['יום', $('#oDay').textContent], ['שעה', V('time')], ['מקום האירוע', V('place')], ['רחוב', V('street')], ['עיר', V('city')], ['מספר מנות', V('portions')]].filter(x => x[1]), notes: V('notes') };
+  d.append(el('h2',null,'ההזמנה התקבלה'), el('p','c',`מספר הזמנה ${o.num}. ` + (r.mailed ? `סיכום נשלח אל ${V('email')}.` : 'ההזמנה נשמרה, אך סיכום במייל לא נשלח אליך. כדאי לשמור את הדף הזה.')));
+  if (o.notes && !r.notes) d.append(el('p','err','ההערות לא צורפו להזמנה. נא למסור אותן למנהל ההזמנות.'));
+  const b = el('button','go','הכנת תמונה לשיתוף...'), tip = el('p','tip'), pic = el('div'); b.type = 'button'; b.disabled = true; b.id = 'share'; d.append(b, tip, pic);
+  for (const m of o.secs) { d.append(el('h3',null,m.t)); const u = el('ul'); m.i.forEach(x => { const l = el('li',null,x.n + (x.pay ? ' (בתוספת תשלום)' : '')); if (x.ov) l.append(' ', el('b','ov',`(${OVER})`)); u.append(l); }); d.append(u); }
+  d.append(el('h3',null,'פרטי האירוע')); const dl = el('dl'); o.info.forEach(([k,v]) => { const x = el('dd'); x.append(el('bdi',null,v)); dl.append(el('dt',null,k + ':'), x); }); d.append(dl);
+  if (o.notes) d.append(el('h3',null,'הערות'), el('p','nt',o.notes));
+  const w = el('a','go wa','שליחת ההזמנה לוואטסאפ של מנהל האירוע'); w.id = 'wa'; w.href = waLink(o); w.target = '_blank'; w.rel = 'noopener';
+  d.append(w, el('p','tip','ייפתח וואטסאפ עם פרטי ההזמנה, ונשאר רק ללחוץ על שליחה.'));
   show('done'); d.focus({preventScroll:true});
+  picture(o).then(blob => {
+    const file = new File([blob], `haatzula-order-${o.num}.png`, {type:'image/png'}), can = !!(navigator.canShare && navigator.canShare({files:[file]}));
+    const look = () => { if (pic.firstChild) return; const i = el('img'); i.src = URL.createObjectURL(blob); i.alt = `סיכום הזמנה ${o.num}`; pic.append(i); };
+    const get = () => { const a = el('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.append(a); a.click(); a.remove(); look(); tip.textContent = 'התמונה נשמרה במכשיר. אפשר גם ללחוץ עליה לחיצה ארוכה כדי לשתף.'; };
+    b.disabled = false; b.textContent = can ? 'שיתוף ההזמנה כתמונה' : 'שמירת ההזמנה כתמונה';
+    b.onclick = async () => { if (!can) return get(); try { await navigator.share({files:[file], title:`הזמנה ${o.num} - האצולה`}); } catch (e) { if (e.name !== 'AbortError') get(); } };
+  }).catch(() => { b.remove(); tip.textContent = 'לא הצלחנו להכין תמונה. אפשר לצלם את המסך.'; });
+}
+// הודעת וואטסאפ למנהל האירוע עם פרטי ההזמנה
+const WA = '972534503778';
+function waLink(o) {
+  const top = `*הזמנה מספר ${o.num} - האצולה*\n\n` + o.info.map(([k,v]) => `${k}: ${v}`).join('\n'), nt = o.notes ? `\n\n*הערות:*\n${o.notes}` : '';
+  const full = o.secs.map(m => `*${m.t}:*\n` + m.i.map(x => '- ' + x.n + (x.pay ? ' (בתוספת תשלום)' : '') + (x.ov ? ` (${OVER})` : '')).join('\n')).join('\n\n');
+  const url = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+  // קישור ארוך מדי עלול לא להיפתח, ולכן בהזמנה גדולה מאוד הפירוט מקוצר
+  const tries = [full, o.secs.map(m => `*${m.t}:* ` + m.i.map(x => x.n + (x.ov ? ' (לאישור)' : '')).join(', ')).join('\n'), o.secs.map(m => `${m.t}: ${m.i.length}`).join('\n') + '\nפירוט המנות המלא נשלח במייל.'];
+  return tries.map(t => url(top + '\n\n' + t + nt)).find((u,i) => u.length < 8000 || i === 2);
+}
+// ציור סיכום ההזמנה כתמונה, בעיצוב התפריט
+async function picture(o) {
+  await Promise.all(['400','600','700'].map(w => document.fonts.load(w + ' 30px "Miriam Libre"', 'אב12')));
+  const im = new Image(); im.src = LOGO; await im.decode();
+  const W = 1080, P = 60, CW = 450, INK = '#1f1613', cv = el('canvas'); let c = cv.getContext('2d');
+  const font = (w, s) => c.font = `${w} ${s}px "Miriam Libre", Arial, sans-serif`;
+  const wrap = (t, w) => t.split('\n').flatMap(p => { const out = []; let l = ''; for (let x of p.split(' ')) { while (c.measureText(x).width > w) { let n = x.length; while (c.measureText(x.slice(0,n)).width > w) n--; if (l) { out.push(l); l = ''; } out.push(x.slice(0,n)); x = x.slice(n); } const y = l ? l + ' ' + x : x; if (c.measureText(y).width > w) { out.push(l); l = x; } else l = y; } out.push(l); return out; });
+  const lines = (t, x, y, w, h, go) => { const a = wrap(t, w); if (go) a.forEach((l,i) => c.fillText(l, x, y + i*h)); return a.length * h; };
+  const head = (t, r, w, y, go) => { if (go) { c.fillStyle = INK; c.fillRect(r-w, y, w, 3); c.fillRect(r-w, y+52, w, 3); font(700,30); c.textAlign = 'center'; c.fillText(t, r-w/2, y+38); c.textAlign = 'right'; } return 72; };
+  const sec = (m, r, y, go) => { const s = y; y += head(m.t, r, CW, y, go);
+    for (const x of m.i) { if (go) { c.strokeStyle = INK; c.lineWidth = 3; c.fillStyle = '#efdf9c'; c.fillRect(r-24, y+3, 22, 22); c.strokeRect(r-24, y+3, 22, 22); c.beginPath(); c.moveTo(r-19,y+14); c.lineTo(r-14,y+20); c.lineTo(r-6,y+8); c.stroke(); }
+      font(600,27); c.fillStyle = INK; y += lines(x.n, r-38, y+24, CW-38, 36, go);
+      font(600,20); if (x.pay) { c.fillStyle = '#8a6414'; y += lines('בתוספת תשלום', r-38, y+16, CW-38, 26, go); }
+      if (x.ov) { c.fillStyle = '#9c2b1c'; y += lines(OVER, r-38, y+16, CW-38, 26, go); } y += 6; }
+    return y - s + 26; };
+  const draw = go => {
+    c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'alphabetic';
+    if (go) { c.fillStyle = '#fff'; c.fillRect(0,0,W,cv.height); c.drawImage(im, W/2-190, 10, 380, 182);
+      c.save(); c.translate(W/2 - 608*1.15, 200); c.scale(1.15,1.15); const g = c.createLinearGradient(289,0,927,0); [[0,'#e8cf7a'],[.45,'#f7eeb8'],[1,'#e6cd7d']].forEach(x => g.addColorStop(...x));
+      c.translate(0,-10); c.fillStyle = '#e6d18a'; c.save(); c.translate(385,0); c.fill(new Path2D(SHAPES.crown.d),'evenodd'); c.restore();
+      c.fillStyle = g; c.fill(new Path2D('M289 54H927L918 90L927 126H289L298 90Z')); c.fillStyle = '#3a241c'; c.translate(325,56); c.fill(new Path2D(SHAPES.title.d),'evenodd'); c.restore();
+      c.fillStyle = INK; font(700,38); c.textAlign = 'center'; c.fillText(`הזמנה מספר ${o.num}`, W/2, 395); c.textAlign = 'right'; }
+    const top = 430, hs = o.secs.map(m => sec(m, 0, 0, false)), all = hs.reduce((a,b) => a+b, 0); let k = 0, a = 0;
+    while (k < hs.length && (k === 0 || Math.max(a + hs[k], all - a - hs[k]) <= Math.max(a, all - a))) a += hs[k++];
+    let y1 = top, y2 = top; o.secs.forEach((m,i) => { if (i < k) y1 += sec(m, W-P, y1, go); else y2 += sec(m, P+CW, y2, go); });
+    let y = Math.max(y1,y2) + 6; y += head('פרטי האירוע', W-P, W-2*P, y, go);
+    for (let i = 0; i < o.info.length; i += 2) { let h = 0; for (const j of [0,1]) { const x = o.info[i+j]; if (!x) continue; const r = j ? P+CW : W-P; c.fillStyle = INK; font(400,26); const w = c.measureText(x[0] + ': ').width; if (go) c.fillText(x[0] + ':', r, y+26);
+        font(600,26); h = Math.max(h, lines(x[1], r-w-6, y+26, CW-w-6, 34, go)); } y += h + 10; }
+    if (o.notes) { y += 22; y += head('הערות', W-P, W-2*P, y, go); font(600,26); c.fillStyle = INK; y += lines(o.notes, W-P, y+26, W-2*P, 36, go); }
+    return y + 50; };
+  cv.width = W; cv.height = 10; const H = Math.ceil(draw(false)); cv.height = H; draw(true);
+  return new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(Error('blob')), 'image/png'));
 }
 })();
 </script>
